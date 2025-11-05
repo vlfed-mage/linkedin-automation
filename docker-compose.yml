@@ -1,0 +1,8 @@
+services:
+  linkedin:
+    build: .
+    volumes:
+      - ./linkedin-automation.py:/app/linkedin-automation.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 linkedin-automation.py
