@@ -1,9 +1,14 @@
 import time
+import os
 from playwright.sync_api import sync_playwright
 
 def run_linkedin_automation():
+    debug_mode = os.getenv('DEBUG', 'false').lower() == 'true'
+    headless_mode = not debug_mode
+    slow_motion_delay = 500 if debug_mode else 0
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(headless=headless_mode, slow_mo=slow_motion_delay)
         page = browser.new_page()
 
         # Navigate to LinkedIn search page

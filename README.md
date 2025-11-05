@@ -11,8 +11,7 @@ Python-based LinkedIn automation tool using Playwright. Runs in Docker without r
 
 ```
 .
-├── linkedin-automation.py         # Main automation script (headless)
-├── linkedin-automation-debug.py   # Debug version (visible browser)
+├── linkedin-automation.py         # Main automation script
 ├── requirements.txt               # Python dependencies
 ├── Dockerfile                     # Docker image configuration
 ├── docker-compose.yml             # Docker compose configuration
@@ -64,13 +63,18 @@ docker stop <container-id>
 
 ## Local Development
 
-For debugging, you can use the visible browser version locally:
+For debugging, you can run in debug mode to see the browser in action:
 
 ```bash
-python3 linkedin-automation-debug.py
+DEBUG=true python3 linkedin-automation.py
 ```
 
 This runs with `headless=False` and `slow_mo=500` to see what's happening.
+
+Or run normally (headless):
+```bash
+python3 linkedin-automation.py
+```
 
 ## What It Does
 
